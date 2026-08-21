@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تربة الإمام الحسين (عليه السلام)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121e2b;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background-color: #1a2938;
+            border-radius: 16px;
+            padding: 24px 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #a0b3c6;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .lang-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn-lang {
+            background-color: #0d2238;
+            border: 1px solid #2a4361;
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            width: 100%;
+            text-decoration: none;
+        }
+
+        .btn-lang:hover, .btn-lang.active {
+            background-color: #1e3a5f;
+            border-color: #d4af37;
+            color: #ffd700;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+        }
+
+        .content-card {
+            background-color: #0f1822;
+            border: 1px solid #2a3d52;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: right;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .content-card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-card.ltr {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .card-header {
+            font-size: 18px;
+            color: #ffd700;
+            font-weight: bold;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #2a3d52;
+            padding-bottom: 8px;
+        }
+
+        .instruction {
+            font-size: 14px;
+            color: #d0dce8;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .dua-box {
+            background-color: #162433;
+            border-right: 4px solid #d4af37;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 15px;
+            color: #ffffff;
+            line-height: 1.8;
+            margin: 14px 0;
+        }
+
+        .content-card.ltr .dua-box {
+            border-right: none;
+            border-left: 4px solid #d4af37;
+        }
+
+        .narrations {
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px dashed #2a3d52;
+            font-size: 13px;
+            color: #a0b3c6;
+            line-height: 1.6;
+        }
+
+        .narration-item {
+            margin-bottom: 10px;
+        }
+
+        .source {
+            color: #d4af37;
+            font-size: 12px;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .footer-note {
+            margin-top: 18px;
+            background-color: #1a2938;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #ffd700;
+            text-align: center;
+            border: 1px solid #34495e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="main-title">تربة الإمام الحسين (عليه السلام)</h1>
+        <p class="subtitle">إختر اللغة<br>انتخاب زبان<br>Language</p>
+
+        <div class="lang-buttons">
+            <button class="btn-lang active" onclick="showLang('ar', this)">
+                <span>🇮🇶</span> عربي
+            </button>
+            <button class="btn-lang" onclick="showLang('fa', this)">
+                <span>🇮🇷</span> فارسی
+            </button>
+            <button class="btn-lang" onclick="showLang('en', this)">
+                <span>🇬🇧</span> English
+            </button>
+        </div>
+
+        <!-- Arabic Content -->
+        <div id="content-ar" class="content-card active">
+            <div class="card-header">دعاء عند تناول التربة المباركة</div>
+            <p class="instruction"><strong>طريقة التناول:</strong> تأخذ منها بقدر الحمصة، وتضعها في يدك، وتقول:</p>
+            <div class="dua-box">
+                «اللهم إني أسالك بحق الملك الذي قبضها، وبحق النبي الذي خزنها، وبحق الولي الذي وسد فيها، أن تصلي على محمد وآل محمد، وأن تجعلها أمناً من كل خوف، وشفاءً من كل مرض»
+            </div>
+            <p class="instruction">تأكل التربة وتقفل بقراءة <strong>سورة القدر (٧ مرات)</strong>.</p>
+            
+            <div class="narrations">
+                <div class="narration-item">
+                    • قيل للصادق (ع): تربة الحسين (ع) شفاء من كل داء، فهل هي أمان من كل خوف؟ فقال: <em>«نعم»</em>.
+                    <span class="source">(أمان الأخطار للسيد ابن طاووس)</span>
+                </div>
+                <div class="narration-item">
+                    • روي عن الصادق (ع): <em>«ما يأخذ أحد وهو يرى أن الله ينفعه به، إلا نفعه الله به»</em>. وفي رواية أخرى: <em>«وهو الدواء الأكبر»</em>.
+                    <span class="source">(كامل الزيارات)</span>
+                </div>
+            </div>
+            <div class="footer-note">
+                يا حسين | هذه التربة أُخذت على مسافة وعمق أمتار من قبر الإمام الحسين (ع)
+            </div>
+        </div>
+
+        <!-- Persian Content -->
+        <div id="content-fa" class="content-card">
+            <div class="card-header">دعای تناول تربت مقدس</div>
+            <p class="instruction"><strong>دستور العمل:</strong> به اندازه یک نخود از آن برمی‌داری، در دستت قرار می‌دهی و می‌گویی:</p>
+            <div class="dua-box">
+                «اللَّهُمَّ إِنِّي أَسْأَلُكَ بِحَقِّ الْمَلَكِ الَّذِي قَبَضَهَا، وَبِحَقِّ النَّبِيِّ الَّذِي خَزَنَهَا، وَبِحَقِّ الْوَصِيِّ الَّذِي وَسَّدَ فِيهَا، أَنْ تُصَلِّيَ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَأَنْ تَجْعَلَهَا أَمْناً مِنْ كُلِّ خَوْفٍ، وَشِفَاءً مِنْ كُلِّ دَاءٍ»
+            </div>
+            <p class="instruction">سپس تربت را می‌خوری و <strong>۷ بار سوره قدر</strong> می‌خوانی.</p>
+            
+            <div class="narrations">
+                <div class="narration-item">
+                    • به امام صادق (ع) گفته شد: تربت امام حسین (ع) شفای هر دردی است، آیا ایمنی از هر ترسی نیز هست؟ فرمودند: <em>«بله»</em>.
+                    <span class="source">(امان الاخطار - سید ابن طاووس)</span>
+                </div>
+                <div class="narration-item">
+                    • از امام صادق (ع) روایت شده: <em>«هیچ کس آن را برنمی‌دارد در حالی که معتقد است خداوند به وسیله آن به او سود می‌رساند، مگر اینکه خداوند به او سود بخشد»</em> و در روایتی دیگر: <em>«آن داروی بزرگتر است»</em>.
+                    <span class="source">(کامل الزیارات)</span>
+                </div>
+            </div>
+            <div class="footer-note">
+                یا حسین | این تربت از فاصله و عمق چند متری مرقد مطهر امام حسین (ع) برداشته شده است.
+            </div>
+        </div>
+
+        <!-- English Content -->
+        <div id="content-en" class="content-card ltr">
+            <div class="card-header">Supplication for Consuming Sacred Soil</div>
+            <p class="instruction"><strong>Method of Consumption:</strong> Take an amount equal to a chickpea, place it in your hand, and recite:</p>
+            <div class="dua-box">
+                "O Allah, I ask You by the right of the angel who collected it, by the right of the Prophet who stored it, and by the right of the Successor who was laid to rest in it, to send blessings upon Muhammad and the family of Muhammad, and to make it a safety from every fear and a cure for every illness."
+            </div>
+            <p class="instruction">Then consume the sacred soil and conclude by reciting <strong>Surah Al-Qadr (7 times)</strong>.</p>
+            
+            <div class="narrations">
+                <div class="narration-item">
+                    • It was said to Imam Al-Sadiq (a.s.): "The soil of Hussain (a.s.) is a cure for every disease, but is it also a protection from every fear?" He replied: <em>"Yes."</em>
+                    <span class="source">(Aman al-Akhtar - Sayyid Ibn Tawus)</span>
+                </div>
+                <div class="narration-item">
+                    • Narrated from Imam Al-Sadiq (a.s.): <em>"No one takes it believing that Allah will benefit him through it, except that Allah benefits him through it."</em> In another narration: <em>"It is the greatest medicine."</em>
+                    <span class="source">(Kamil al-Ziyarat)</span>
+                </div>
+            </div>
+            <div class="footer-note">
+                Ya Hussain | This holy soil was retrieved from a depth and distance of several meters from the holy shrine of Imam Hussain (a.s.).
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showLang(lang, btn) {
+            // Hide all contents
+            document.querySelectorAll('.content-card').forEach(card => card.classList.remove('active'));
+            // Remove active from buttons
+            document.querySelectorAll('.btn-lang').forEach(b => b.classList.remove('active'));
+            
+            // Show selected
+            document.getElementById('content-' + lang).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>
